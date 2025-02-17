@@ -42,6 +42,8 @@ Use this guide to help create a web server with a cert and CA.
 2. firewall-cmd --reload
 
 #### Restart Apache
+1. vi /etc/httpd/conf/httpd.conf
+* Change ServerName: http://[hostname]:[port]
 1. systemctl restart httpd
 2. apachectl configtest
 3. httpd -M | grep ssl
