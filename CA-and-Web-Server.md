@@ -19,7 +19,7 @@ Use this guide to help create a web server with a cert and CA.
 #### Web Server
 1. openssl genrsa -out websrv.key 2048
 2. openssl req -new -key websrv.key -out websrv.csr
-3. scp websrv.crt root@10.0.17.63:/root/ca
+3. scp websrv.csr root@10.0.17.63:/root/ca
 
 #### CA
 1. openssl x509 -req -in websrv.csr -CA cacert.pem -CAkey ca.key -CAcreateserial -out websrv.crt
