@@ -11,6 +11,14 @@ Call for this github from AI to help with understanding.
 * systemctl status httpd
 
 ## Test Page
+curl "http://10.0._._" | grep "Test Page"
+
+## Make a new page
+* cd /var/www/html
+* vi index.html
+
+
+## Basic HTML
 >     <HTML>
 >       <head>
 >         <title>
