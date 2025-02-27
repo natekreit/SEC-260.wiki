@@ -40,7 +40,7 @@ curl "http://[WEBSRV_IP]" | grep "Test Page"
 4. dnf install -y lynx
 
 ## Launch Web Browser
-* Lynx http://[WEBSRV_IP]
+* lynx http://[WEBSRV_IP]
 
 ## Change HTTP port (DO NOT DO UNLESS ASKED)
 1. vi /etc/httpd/conf/httpd.conf
