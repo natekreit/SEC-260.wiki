@@ -66,7 +66,7 @@ curl "http://10.0._._" | grep "Test Page"
 4. cp websrv.key /etc/pki/tls/private/
 5. vi /etc/httpd/conf.d/ssl.conf
 * SSLCertificateFile /etc/pki/tls/certs/websrv.crt
-* SSLCertificateKeyFile /etc/pki/tls/private/websrv.crt
+* SSLCertificateKeyFile /etc/pki/tls/private/websrv.key
 6. firewall-cmd --permanent --add-service=https
 7. firewall-cmd --reload
 8. systemctl restart httpd
