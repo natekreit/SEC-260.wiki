@@ -1,7 +1,7 @@
 # Description
 Practice these steps to prepare for midterm
 
-## Update machines
+## Update machines (MAY NOT NEED)
 * yum update 
 
 # Create Web Server
@@ -12,10 +12,6 @@ Practice these steps to prepare for midterm
 * systemctl start httpd
 * systemctl enable httpd
 * systemctl status httpd
-
-## Install lynx browser
-1. yum install epel-release
-2. yum install lynx
 
 ## Test Page
 curl "http://[WEBSRV_IP]" | grep "Test Page"
@@ -76,3 +72,12 @@ curl "http://[WEBSRV_IP]" | grep "Test Page"
 2. tcpdump -i any 'port 443' -w capture.pcap
 3. connect to the websrv to generate traffic
 4. tcpdump -r capture.pcap -nn -A
+
+## Lynx Web Browser
+1. dnf install -y dnf-plugins-core
+2. dnf install -y epel-release
+3. dnf config-manager --set-enabled powertools
+4. dnf install -y lynx
+
+## Launch Web Browser
+* Lynx http://[WEBSRV_IP]
