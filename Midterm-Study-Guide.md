@@ -58,7 +58,7 @@ curl "http://10.0._._" | grep "Test Page"
 
 ## CA
 1. openssl x509 -req -in websrv.csr -CA cacert.pem -CAkey ca.key -CAcreateserial -out websrv.crt
-2. scp websrv.crt root@[WEB_IP]:/root/ca/
+2. scp websrv.crt root@[WEB_IP]:/root/
 
 ## Web HTTPS
 1. dnf install mod_ssl
