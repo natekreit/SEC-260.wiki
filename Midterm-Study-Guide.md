@@ -1,5 +1,5 @@
 # Description
-Call for this github from AI to help with understanding.
+Practice these steps to prepare for midterm
 
 ## Update machines
 * yum update 
