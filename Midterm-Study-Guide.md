@@ -33,6 +33,15 @@ curl "http://[WEBSRV_IP]" | grep "Test Page"
 >       </body>
 >     </html>
 
+## Lynx Web Browser
+1. dnf install -y dnf-plugins-core
+2. dnf install -y epel-release
+3. dnf config-manager --set-enabled powertools
+4. dnf install -y lynx
+
+## Launch Web Browser
+* Lynx http://[WEBSRV_IP]
+
 ## Change HTTP port (DO NOT DO UNLESS ASKED)
 1. vi /etc/httpd/conf/httpd.conf
 2. systemctl start httpd
@@ -72,12 +81,3 @@ curl "http://[WEBSRV_IP]" | grep "Test Page"
 2. tcpdump -i any 'port 443' -w capture.pcap
 3. connect to the websrv to generate traffic
 4. tcpdump -r capture.pcap -nn -A
-
-## Lynx Web Browser
-1. dnf install -y dnf-plugins-core
-2. dnf install -y epel-release
-3. dnf config-manager --set-enabled powertools
-4. dnf install -y lynx
-
-## Launch Web Browser
-* Lynx http://[WEBSRV_IP]
