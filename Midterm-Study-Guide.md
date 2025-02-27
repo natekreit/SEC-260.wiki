@@ -70,3 +70,9 @@ curl "http://[WEBSRV_IP]" | grep "Test Page"
 5. firewall-cmd --permanent --add-service=https
 6. firewall-cmd --reload
 7. systemctl restart httpd
+
+## Prove Encryption
+1. yum install tcpdump
+2. tcpdump -i any 'port 443' -w capture.pcap
+3. connect to the websrv to generate traffic
+4. tcpdump -r capture.pcap -nn -A
