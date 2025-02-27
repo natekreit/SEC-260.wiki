@@ -56,7 +56,7 @@ curl "http://[WEBSRV_IP]" | grep "Test Page"
 4. openssl req -new -x509 -key ca.key -out cacert.pem
 
 ## Web server
-1. cd root
+1. cd /root
 2. openssl genrsa -out websrv.key 2048
 3. openssl req -new -key websrv.key -out websrv.csr
 4. scp websrv.csr root@[CA_IP]:/root/ca/
