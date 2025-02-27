@@ -37,7 +37,7 @@ curl "http://10.0._._" | grep "Test Page"
 >       </body>
 >     </html>
 
-## Change HTTP port
+## Change HTTP port (DO NOT DO UNLESS ASKED)
 1. vi /etc/httpd/conf/httpd.conf
 2. systemctl start httpd
 3. systemctl restart httpd
@@ -61,12 +61,11 @@ curl "http://10.0._._" | grep "Test Page"
 
 ## Web HTTPS
 1. dnf install mod_ssl
-2. apachectl restart httpd apachectl -M | grep ssl
-3. cp websrv.crt /etc/pki/tls/certs
-4. cp websrv.key /etc/pki/tls/private/
-5. vi /etc/httpd/conf.d/ssl.conf
+2. cp websrv.crt /etc/pki/tls/certs
+3. cp websrv.key /etc/pki/tls/private/
+4. vi /etc/httpd/conf.d/ssl.conf
 * SSLCertificateFile /etc/pki/tls/certs/websrv.crt
 * SSLCertificateKeyFile /etc/pki/tls/private/websrv.key
-6. firewall-cmd --permanent --add-service=https
-7. firewall-cmd --reload
-8. systemctl restart httpd
+5. firewall-cmd --permanent --add-service=https
+6. firewall-cmd --reload
+7. systemctl restart httpd
