@@ -62,10 +62,11 @@ curl "http://10.0._._" | grep "Test Page"
 ## Web HTTPS
 1. dnf install mod_ssl
 2. apachectl restart httpd apachectl -M | grep ssl
-3. vi /etc/httpd/conf.d/ssl.conf
-4. cp websrv.crt /etc/pki/tls/certs
-5. cp websrv.key /etc/pki/tls/private/
-6. vi /etc/httpd/conf.d/ssl.conf
+3. cp websrv.crt /etc/pki/tls/certs
+4. cp websrv.key /etc/pki/tls/private/
+5. vi /etc/httpd/conf.d/ssl.conf
 * SSLCertificateFile /etc/pki/tls/certs/websrv.crt
 * SSLCertificateKeyFile /etc/pki/tls/private/websrv.crt
-
+6. firewall-cmd --permanent --add-service=https
+7. firewall-cmd --reload
+8. systemctl restart httpd
