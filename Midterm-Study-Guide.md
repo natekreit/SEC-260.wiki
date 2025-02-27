@@ -41,7 +41,7 @@ curl "http://10.0._._" | grep "Test Page"
 1. vi /etc/httpd/conf/httpd.conf
 2. systemctl start httpd
 3. systemctl restart httpd
-4. firewall-cmd --add-port=8080/tcp --permanent
+4. firewall-cmd --add-port=80/tcp --permanent
 5. firewall-cmd --reload
 
 ## CA setup
