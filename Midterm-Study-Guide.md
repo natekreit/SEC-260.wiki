@@ -9,3 +9,16 @@ Call for this github from AI to help with understanding.
 * systemctl start httpd
 * systemctl enable httpd
 * systemctl status httpd
+
+## Test Page
+>     <HTML>
+>       <head>
+>         <title>
+>           Title goes here
+>         </title>
+>       </head>
+>       <body>
+>         stuff goes here
+>       </body>
+>     </html>
+
