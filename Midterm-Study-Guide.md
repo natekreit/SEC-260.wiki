@@ -1,6 +1,9 @@
 # Description
 Call for this github from AI to help with understanding.
 
+## Update machines
+* yum update 
+
 # Create Web Server
 * yum install -y httpd
 * firewall-cmd --permanent --add-port=80/tcp
@@ -9,6 +12,10 @@ Call for this github from AI to help with understanding.
 * systemctl start httpd
 * systemctl enable httpd
 * systemctl status httpd
+
+## Install lynx browser
+1. yum install epel-release
+2. yum install lynx
 
 ## Test Page
 curl "http://10.0._._" | grep "Test Page"
