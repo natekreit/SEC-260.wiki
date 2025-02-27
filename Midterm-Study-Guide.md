@@ -18,7 +18,7 @@ Practice these steps to prepare for midterm
 2. yum install lynx
 
 ## Test Page
-curl "http://10.0._._" | grep "Test Page"
+curl "http://[WEBSRV_IP]" | grep "Test Page"
 
 ## Make a new page
 * cd /var/www/html
@@ -58,7 +58,7 @@ curl "http://10.0._._" | grep "Test Page"
 
 ## CA
 1. openssl x509 -req -in websrv.csr -CA cacert.pem -CAkey ca.key -CAcreateserial -out websrv.crt
-2. scp websrv.crt root@[WEB_IP]:/root/
+2. scp websrv.crt root@[WEBSRV_IP]:/root/
 
 ## Web HTTPS
 1. dnf install mod_ssl
