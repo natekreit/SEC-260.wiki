@@ -43,3 +43,29 @@ curl "http://10.0._._" | grep "Test Page"
 3. systemctl restart httpd
 4. firewall-cmd --add-port=8080/tcp --permanent
 5. firewall-cmd --reload
+
+## CA setup
+1. mkdir -p /root/ca
+2. cd /root/ca
+3. openssl genrsa -out ca.key 2048
+4. openssl req -new -x509 -key ca.key -out cacert.pem
+
+## Web server
+1. openssl genrsa -out websrv.key 2048
+2. openssl req -new -key websrv.key -out websrv.csr
+3. scp websrv.scr root@[CA_IP]:/root/ca/
+
+## CA
+1. openssl x509 -req -in websrv.csr -CA cacert.pem -CAkey ca.key -CAcreateserial -out websrv.crt
+2. scp websrv.crt root@[WEB_IP]:/root/
+
+## Web HTTPS
+1. dnf install mod_ssl
+2. apachectl restart httpd apachectl -M | grep ssl
+3. vi /etc/httpd/conf.d/ssl.conf
+4. cp websrv.crt /etc/pki/tls/certs
+5. cp websrv.key /etc/pki/tls/private/
+6. vi /etc/httpd/conf.d/ssl.conf
+* SSLCertificateFile /etc/pki/tls/certs/websrv.crt
+* SSLCertificateKeyFile /etc/pki/tls/private/websrv.crt
+
